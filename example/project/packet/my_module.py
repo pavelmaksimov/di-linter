@@ -192,3 +192,17 @@ with project.packet.other_module.other_module_context_manager():
     pass
 with other_module.other_module_context_manager():
     pass
+
+
+def mydecorator(exceptions):
+    def decorator(func):
+        @functools.wraps(func)
+        def wrapper(*args, **kwargs):
+            return func(*args, **kwargs)
+        return wrapper
+    return decorator
+
+
+@mydecorator(KlassFromOtherModule)
+def decorated_func():
+    ...

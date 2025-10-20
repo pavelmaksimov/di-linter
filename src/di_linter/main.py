@@ -328,8 +328,8 @@ class DependencyVisitor(ast.NodeVisitor):
 
         self.current_scope_functions = new_scope
 
-        # Visit children
-        self.generic_visit(node)
+        for child in node.body:
+            self.visit(child)
 
         # Restore previous scope
         self.current_scope_functions = self.scope_stack.pop()
@@ -353,8 +353,8 @@ class DependencyVisitor(ast.NodeVisitor):
 
         self.current_scope_functions = new_scope
 
-        # Visit children
-        self.generic_visit(node)
+        for child in node.body:
+            self.visit(child)
 
         # Restore previous scope
         self.current_scope_functions = self.scope_stack.pop()

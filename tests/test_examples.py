@@ -64,9 +64,10 @@ def test_all_cases():
         "local_func()  # di: skip",
         "func_in_args()",
         "KlassInArgs()",
+        "@mydecorator(KlassFromOtherModule)",
     ]
 
     for not_injection in not_expected_injections:
-        assert f"DI001 Dependency injection: {not_injection}" not in output, (
-            f"False injection found: {not_injection}"
-        )
+        injection_found = f"False injection found: {not_injection}"
+
+        assert f"DI001 Dependency injection: {not_injection}" not in output, injection_found
